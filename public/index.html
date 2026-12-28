@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intervu – AI Interview Tutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Intervu<span class="brand-dot">.</span><small>AI Interview Tutor</small></div>
+    <nav id="views" hidden>
+      <button data-view="tutor" class="active">Tutor</button>
+      <button data-view="progress">My Progress</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Setup -->
+  <section id="setup" class="card setup">
+    <h2>Start a practice session</h2>
+    <p class="sub">Personalise the tutor for your target role and level.</p>
+    <form id="setupForm">
+      <label>Your name <input id="name" required maxlength="40" placeholder="e.g. Asha"></label>
+      <div class="row2">
+        <label>Target role
+          <select id="role">
+            <option>General Software Engineer</option><option>Frontend Developer</option>
+            <option>Backend Developer</option><option>Data / Analytics</option><option>QA / Testing</option>
+          </select>
+        </label>
+        <label>Level
+          <select id="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+        </label>
+      </div>
+      <label>Topic
+        <select id="topic">
+          <option>Tell me about yourself</option>
+          <option>Strengths and weaknesses</option>
+          <option>Behavioral questions (STAR method)</option>
+          <option>Teamwork and conflict</option>
+          <option>Projects deep-dive</option>
+          <option>Basic technical (DSA, OOP, DBMS, OS)</option>
+          <option>HR questions (salary, why us, relocation)</option>
+          <option>Questions to ask the interviewer</option>
+        </select>
+      </label>
+      <button class="btn primary" type="submit">Start session</button>
+    </form>
+    <div id="setupHistory" class="setup-note" hidden></div>
+  </section>
+
+  <!-- Tutor view -->
+  <section id="app" hidden>
+    <div class="layout">
+      <div class="chatcol">
+        <nav id="modes" class="tabs">
+          <button data-mode="Learn" class="active">Learn</button>
+          <button data-mode="Practice">Practice</button>
+          <button data-mode="Quiz">Quiz</button>
+          <button data-mode="Mock">Mock Interview</button>
+        </nav>
+        <div class="bar">
+          <label>Topic <select id="topicSwitch"></select></label>
+          <label>Level <select id="levelSwitch"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+        </div>
+        <div id="chat" aria-live="polite"></div>
+        <div class="quick">
+          <button class="btn ghost" id="hintBtn">Hint</button>
+          <button class="btn ghost" id="nextBtn">Next question</button>
+          <span class="spacer"></span>
+          <button class="btn ghost" id="newBtn">New session</button>
+          <button class="btn outline" id="endBtn">End session &amp; get report</button>
+        </div>
+        <form id="chatForm">
+          <textarea id="input" rows="2" placeholder="Type your answer or question…  (Enter to send, Shift+Enter for new line)"></textarea>
+          <button class="btn primary" id="send" type="submit">Send</button>
+        </form>
+      </div>
+
+      <aside class="card" id="side">
+        <h3>This session</h3>
+        <div class="stats"><div><b id="sAtt">0</b><small>Attempted</small></div><div><b id="sOk">0</b><small>Correct</small></div><div><b id="sAvg">–</b><small>Avg score</small></div></div>
+        <h4>Strong areas</h4><ul id="strong"><li class="muted">Not enough data yet</li></ul>
+        <h4>Needs practice</h4><ul id="weak"><li class="muted">Not enough data yet</li></ul>
+        <h4>Score per answer</h4><svg id="chart" viewBox="0 0 240 90" aria-label="Score chart"></svg>
+        <h4>Badges</h4><div id="badges" class="badges"><span class="muted">None yet</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Progress view -->
+  <section id="progress" hidden>
+    <div class="kpis">
+      <div class="card kpi"><small>Sessions</small><b id="kSessions">0</b></div>
+      <div class="card kpi"><small>Answers attempted</small><b id="kAnswers">0</b></div>
+      <div class="card kpi"><small>Overall accuracy</small><b id="kAcc">–</b></div>
+      <div class="card kpi"><small>Average score</small><b id="kAvg">–</b></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Average score by session</h3>
+        <svg id="trend" viewBox="0 0 520 220" aria-label="Score trend"></svg>
+      </div>
+      <div class="card">
+        <h3>Skills across all sessions</h3>
+        <h4>Strong areas</h4><ul id="hStrong"></ul>
+        <h4>Needs practice</h4><ul id="hWeak"></ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Session history</h3><button class="btn ghost" id="clearHist">Clear history</button></div>
+      <div class="table-wrap">
+        <table id="histTable">
+          <thead><tr><th>Date</th><th>Topic(s)</th><th>Level</th><th>Correct</th><th>Avg score</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="histEmpty" class="muted" hidden>No sessions yet. Answer a question in Practice, Quiz or Mock mode to start your history.</p>
+    </div>
+  </section>
+</main>
+<div id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
